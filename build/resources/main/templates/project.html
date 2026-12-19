@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title th:text="${project.title} + ' — KarenHub'">Проект</title>
+  <link rel="stylesheet" th:href="@{/css/main.css}">
+</head>
+<body>
+
+<div class="topbar">
+  <a class="logo" th:href="@{/}">Karen<span>Hub</span></a>
+  <div class="nav">
+    <a th:href="@{/projects}">← Каталог</a>
+    <a th:if="${loggedIn}" th:href="@{/profile}">👤 Профиль</a>
+  </div>
+</div>
+
+<div class="detail">
+  <div class="card">
+    <div class="content-header">
+      <h1 th:text="${project.title}">Название</h1>
+      <span class="badge"
+            th:classappend="${project.pub} ? 'pub' : 'private'"
+            th:text="${project.pub} ? 'ПУБЛИЧНЫЙ' : 'ПРИВАТНЫЙ'"></span>
+    </div>
+
+    <p style="color:var(--text-dim);font-size:.85rem">
+      ID: <span th:text="${project.id}"></span> ·
+      Файл: <span th:text="${project.filepath}"></span>
+    </p>
+
+    <h3>README</h3>
+    <pre th:text="${project.readme}">README</pre>
+
+    <div class="actions" style="margin-top:1rem">
+      <a th:href="@{/files/download/{id}(id=${project.id})}" class="btn primary">⬇ Скачать файл</a>
+      <a th:href="@{/projects}" class="btn ghost">← Назад</a>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Проекты — KarenHub</title>
+  <link rel="stylesheet" th:href="@{/css/main.css}">
+</head>
+<body>
+
+<div class="topbar">
+  <a class="logo" th:href="@{/projects}">Karen<span>Hub</span></a>
+
+  <form class="search" method="get" th:action="@{/projects}">
+    <input type="text" name="q" placeholder="Поиск по названию или README..."
+           th:value="${q}">
+    <input type="hidden" name="pub" th:value="${pub}">
+    <input type="hidden" name="priv" th:value="${priv}">
+    <input type="hidden" name="sort" th:value="${sort}">
+  </form>
+
+  <div class="nav">
+    <a th:if="${!loggedIn}" th:href="@{/login}">Войти</a>
+    <a th:if="${!loggedIn}" th:href="@{/register}" class="primary">Регистрация</a>
+    <a th:if="${loggedIn}" th:href="@{/profile}">👤 Профиль</a>
+    <a th:if="${isAdmin}" th:href="@{/projects/new}" class="primary">+ Проект</a>
+    <a th:if="${loggedIn}" th:href="@{/logout}">Выйти</a>
+  </div>
+</div>
+
+<div class="layout">
+
+  <!-- ===== SIDEBAR FILTERS ===== -->
+  <aside class="sidebar">
+    <form method="get" th:action="@{/projects}">
+      <h3>Фильтры</h3>
+
+      <div class="filter-group">
+        <h4>Доступ</h4>
+        <label class="check" th:if="${isAdmin}">
+          <input type="checkbox" name="pub" value="true"
+                 th:checked="${pub != null and pub}">
+          Только публичные
+        </label>
+        <label class="check" th:if="${isAdmin}">
+          <input type="checkbox" name="priv" value="true"
+                 th:checked="${priv != null and priv}">
+          Только приватные
+        </label>
+        <span th:if="${!isAdmin}" style="color:var(--text-dim);font-size:.85rem">
+                    Доступны только публичные проекты
+                </span>
+      </div>
+
+      <div class="filter-group">
+        <h4>Поиск по README</h4>
+        <input type="text" name="q" placeholder="ключевое слово..."
+               th:value="${q}">
+      </div>
+
+      <div class="filter-group">
+        <h4>Сортировка</h4>
+        <label class="check">
+          <input type="radio" name="sort" value="date"
+                 th:checked="${sort == 'date' or sort == null}"> Новые сначала
+        </label>
+        <label class="check">
+          <input type="radio" name="sort" value="title"
+                 th:checked="${sort == 'title'}"> По названию (А–Я)
+        </label>
+        <label class="check">
+          <input type="radio" name="sort" value="title_desc"
+                 th:checked="${sort == 'title_desc'}"> По названию (Я–А)
+        </label>
+      </div>
+
+      <button type="submit" class="btn-apply">Применить</button>
+      <a th:href="@{/projects}" style="display:block;text-align:center;margin-top:.6rem;font-size:.85rem">
+        Сбросить
+      </a>
+    </form>
+  </aside>
+
+  <!-- ===== CONTENT ===== -->
+  <main>
+    <div class="flash success" th:if="${success}" th:text="${success}"></div>
+    <div class="flash error" th:if="${error}" th:text="${error}"></div>
+
+    <div class="content-header">
+      <h1>Проекты</h1>
+      <span class="count" th:text="${projects.size()} + ' шт.'"></span>
+    </div>
+
+    <div class="grid" th:if="${!projects.isEmpty()}">
+      <div class="card" th:each="p : ${projects}">
+        <div>
+          <h2 th:text="${p.title}">Название</h2>
+          <div class="meta">
+                        <span class="badge"
+                              th:classappend="${p.pub} ? 'pub' : 'private'"
+                              th:text="${p.pub} ? 'ПУБЛИЧНЫЙ' : 'ПРИВАТНЫЙ'"></span>
+            <span class="badge date" th:text="'#' + ${p.id}"></span>
+          </div>
+          <p class="readme" th:text="${p.readme}">README</p>
+        </div>
+        <div class="actions">
+          <a th:href="@{/projects/{id}(id=${p.id})}" class="btn ghost small">Открыть</a>
+          <a th:href="@{/files/download/{id}(id=${p.id})}" class="btn primary small">Скачать</a>
+          <form th:if="${isAdmin}" th:action="@{/projects/{id}/delete(id=${p.id})}"
+                method="post" style="display:inline"
+                onsubmit="return confirm('Удалить проект и файл?')">
+            <button type="submit" class="btn danger small">Удалить</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="empty" th:if="${projects.isEmpty()}">
+      <div class="icon">📦</div>
+      <p>Ничего не найдено. Попробуй изменить фильтры или поиск.</p>
+    </div>
+  </main>
+</div>
+
+</body>
+</html>

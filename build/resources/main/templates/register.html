@@ -1,0 +1,26 @@
+<!-- register.html -->
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Регистрация — KarenHub</title>
+  <link rel="stylesheet" th:href="@{/css/main.css}">
+</head>
+<body>
+<div class="auth-wrap">
+  <div class="auth-card">
+    <h1>Регистрация</h1>
+    <div class="flash error" th:if="${error}" th:text="${error}"></div>
+    <form method="post" th:action="@{/register}">
+      <input type="text" name="name" placeholder="Имя" required minlength="3">
+      <input type="email" name="email" placeholder="Email" required>
+      <input type="password" name="password" placeholder="Пароль (мин. 8)" required minlength="8">
+      <button type="submit">Создать аккаунт</button>
+    </form>
+    <div class="alt">
+      <a th:href="@{/login}">Уже есть аккаунт? Войти</a>
+    </div>
+  </div>
+</div>
+</body>
+</html>

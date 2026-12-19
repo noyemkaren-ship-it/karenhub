@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Профиль — KarenHub</title>
+    <link rel="stylesheet" th:href="@{/css/main.css}">
+</head>
+<body>
+
+<div class="topbar">
+    <a class="logo" th:href="@{/}">Karen<span>Hub</span></a>
+    <div class="nav">
+        <a th:href="@{/projects}">Каталог</a>
+        <a th:href="@{/logout}">Выйти</a>
+    </div>
+</div>
+
+<div class="profile">
+    <div class="profile-header">
+        <div class="avatar" th:text="${#strings.substring(user.name,0,1)}">A</div>
+        <div class="info">
+            <h1 th:text="${user.name}">Имя</h1>
+            <div class="role" th:text="'Роль: ' + ${user.role}">Роль</div>
+            <div class="role" th:text="${user.email}">email@example.com</div>
+        </div>
+    </div>
+
+    <div class="card" style="padding:1.5rem">
+        <h3 style="margin-top:0">Информация</h3>
+        <table style="width:100%;border-collapse:collapse;font-size:.9rem">
+            <tr>
+                <td style="padding:.5rem 0;color:var(--text-dim);width:140px">ID</td>
+                <td th:text="${user.id}"></td>
+            </tr>
+            <tr>
+                <td style="padding:.5rem 0;color:var(--text-dim)">Имя</td>
+                <td th:text="${user.name}"></td>
+            </tr>
+            <tr>
+                <td style="padding:.5rem 0;color:var(--text-dim)">Email</td>
+                <td th:text="${user.email}"></td>
+            </tr>
+            <tr>
+                <td style="padding:.5rem 0;color:var(--text-dim)">Роль</td>
+                <td>
+                    <span class="badge" th:classappend="${isAdmin} ? 'pub' : ''"
+                          th:text="${user.role}"></span>
+                </td>
+            </tr>
+        </table>
+
+        <div class="actions" style="margin-top:1.5rem">
+            <a th:if="${isAdmin}" th:href="@{/projects/new}" class="btn primary">+ Новый проект</a>
+            <a th:href="@{/projects}" class="btn ghost">К каталогу</a>
+            <a th:href="@{/logout}" class="btn danger">Выйти</a>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

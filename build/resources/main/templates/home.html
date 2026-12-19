@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>KarenHub — установка проектов</title>
+    <link rel="stylesheet" th:href="@{/css/main.css}">
+    <style>
+        /* ---- Hero ---- */
+        .hero {
+            position: relative;
+            background: radial-gradient(circle at 30% 20%, #2a475e 0%, #1b2838 45%, #171a21 100%);
+            padding: 5rem 2rem 4rem;
+            text-align: center;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                    radial-gradient(circle at 80% 80%, rgba(102,192,244,.15), transparent 50%),
+                    radial-gradient(circle at 10% 90%, rgba(164,208,7,.08), transparent 40%);
+            pointer-events: none;
+        }
+        .hero-content { position: relative; max-width: 760px; margin: 0 auto; }
+        .hero h1 {
+            font-size: 2.8rem;
+            margin: 0 0 1rem;
+            color: #fff;
+            line-height: 1.1;
+            letter-spacing: -.5px;
+        }
+        .hero h1 span { color: var(--accent); }
+        .hero p {
+            font-size: 1.1rem;
+            color: var(--text-dim);
+            margin: 0 0 2rem;
+            max-width: 560px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .hero .cta {
+            display: flex;
+            gap: .8rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .btn-lg {
+            padding: .8rem 1.8rem;
+            font-size: 1rem;
+            border-radius: var(--radius);
+            font-weight: bold;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: .4rem;
+            transition: filter .15s, transform .15s;
+        }
+        .btn-lg:hover { filter: brightness(1.15); transform: translateY(-2px); }
+        .btn-lg.primary {
+            background: linear-gradient(90deg, #47bfff 0%, #1a44c2 100%);
+            color: #fff;
+            box-shadow: 0 6px 24px rgba(71,191,255,.35);
+        }
+        .btn-lg.ghost {
+            background: rgba(255,255,255,.08);
+            color: #fff;
+            border: 1px solid rgba(255,255,255,.15);
+        }
+
+        /* ---- Stats ---- */
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+        }
+        .stat { text-align: center; }
+        .stat .num {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #fff;
+            line-height: 1;
+        }
+        .stat .label {
+            font-size: .8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-dim);
+            margin-top: .3rem;
+        }
+
+        /* ---- Section ---- */
+        .section {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+        .section-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        .section-head h2 {
+            margin: 0;
+            font-size: 1.5rem;
+            color: #fff;
+        }
+        .section-head a {
+            font-size: .9rem;
+            color: var(--accent);
+        }
+
+        /* ---- Feature strip ---- */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        .feature {
+            background: var(--bg-2);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.4rem;
+            transition: border-color .15s, transform .15s;
+        }
+        .feature:hover {
+            border-color: var(--accent);
+            transform: translateY(-2px);
+        }
+        .feature .icon {
+            font-size: 1.8rem;
+            margin-bottom: .6rem;
+        }
+        .feature h3 {
+            margin: 0 0 .4rem;
+            font-size: 1rem;
+            color: #fff;
+        }
+        .feature p {
+            margin: 0;
+            font-size: .85rem;
+            color: var(--text-dim);
+        }
+
+        /* ---- Empty featured ---- */
+        .empty-featured {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: var(--text-dim);
+            background: var(--bg-2);
+            border-radius: var(--radius);
+            border: 1px dashed var(--border);
+        }
+        .empty-featured .icon { font-size: 2.5rem; margin-bottom: .5rem; }
+
+        @media (max-width: 700px) {
+            .hero { padding: 3rem 1rem 2rem; }
+            .hero h1 { font-size: 2rem; }
+            .stats { gap: 1.5rem; }
+            .stat .num { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ===== TOPBAR ===== -->
+<div class="topbar">
+    <a class="logo" th:href="@{/}">Karen<span>Hub</span></a>
+    <div class="nav">
+        <a th:href="@{/projects}">Каталог</a>
+        <a th:if="${!loggedIn}" th:href="@{/login}">Войти</a>
+        <a th:if="${!loggedIn}" th:href="@{/register}" class="primary">Регистрация</a>
+        <a th:if="${loggedIn}" th:href="@{/profile}">👤 Профиль</a>
+        <a th:if="${isAdmin}" th:href="@{/projects/new}" class="primary">+ Проект</a>
+        <a th:if="${loggedIn}" th:href="@{/logout}">Выйти</a>
+    </div>
+</div>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+    <div class="hero-content">
+        <h1>Устанавливай проекты <span>в один клик</span></h1>
+        <p>
+            KarenHub — это каталог готовых проектов. Находи, скачивай и запускай
+            нужные инструменты без лишней возни.
+        </p>
+        <div class="cta">
+            <a th:href="@{/projects}" class="btn-lg primary">📦 Открыть каталог</a>
+            <a th:if="${!loggedIn}" th:href="@{/register}" class="btn-lg ghost">Создать аккаунт</a>
+            <a th:if="${loggedIn}" th:href="@{/profile}" class="btn-lg ghost">👤 Личный кабинет</a>
+        </div>
+
+        <div class="stats">
+            <div class="stat">
+                <div class="num" th:text="${totalCount}">0</div>
+                <div class="label">Всего проектов</div>
+            </div>
+            <div class="stat">
+                <div class="num" th:text="${publicCount}">0</div>
+                <div class="label">Публичных</div>
+            </div>
+            <div class="stat" th:if="${isAdmin}">
+                <div class="num" th:text="${privateCount}">0</div>
+                <div class="label">Приватных</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== FEATURED PROJECTS ===== -->
+<section class="section">
+    <div class="section-head">
+        <h2>🔥 Новые проекты</h2>
+        <a th:href="@{/projects}">Смотреть все →</a>
+    </div>
+
+    <div class="grid" th:if="${!featured.isEmpty()}">
+        <div class="card" th:each="p : ${featured}">
+            <div>
+                <h2 th:text="${p.title}">Название</h2>
+                <div class="meta">
+                    <span class="badge"
+                          th:classappend="${p.pub} ? 'pub' : 'private'"
+                          th:text="${p.pub} ? 'ПУБЛИЧНЫЙ' : 'ПРИВАТНЫЙ'"></span>
+                    <span class="badge date" th:text="'#' + ${p.id}"></span>
+                </div>
+                <p class="readme" th:text="${p.readme}">README</p>
+            </div>
+            <div class="actions">
+                <a th:href="@{/projects/{id}(id=${p.id})}" class="btn ghost small">Открыть</a>
+                <a th:href="@{/files/download/{id}(id=${p.id})}" class="btn primary small">Скачать</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="empty-featured" th:if="${featured.isEmpty()}">
+        <div class="icon">📦</div>
+        <p>Пока нет проектов. Загляни позже или создай первый!</p>
+        <a th:if="${isAdmin}" th:href="@{/projects/new}" class="btn primary" style="margin-top:1rem">
+            + Создать проект
+        </a>
+    </div>
+</section>
+
+<!-- ===== FEATURES ===== -->
+<section class="section">
+    <div class="section-head">
+        <h2>Почему KarenHub</h2>
+    </div>
+    <div class="features">
+        <div class="feature">
+            <div class="icon">⚡</div>
+            <h3>Быстрая установка</h3>
+            <p>Скачивай проект одним кликом — без лишних шагов и зависимостей.</p>
+        </div>
+        <div class="feature">
+            <div class="icon">🔍</div>
+            <h3>Умный поиск</h3>
+            <p>Ищи по названию и README, фильтруй по доступу и сортируй как удобно.</p>
+        </div>
+        <div class="feature">
+            <div class="icon">🔒</div>
+            <h3>Приватные проекты</h3>
+            <p>Админ может скрыть проект от посторонних глаз — он останется только для своих.</p>
+        </div>
+        <div class="feature">
+            <div class="icon">👤</div>
+            <h3>Личный кабинет</h3>
+            <p>Следи за своим профилем, ролью и активностью в одном месте.</p>
+        </div>
+    </div>
+</section>
+
+</body>
+</html>

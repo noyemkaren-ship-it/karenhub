@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Новый проект — KarenHub</title>
+  <link rel="stylesheet" th:href="@{/css/main.css}">
+</head>
+<body>
+
+<div class="topbar">
+  <a class="logo" th:href="@{/}">Karen<span>Hub</span></a>
+  <div class="nav">
+    <a th:href="@{/projects}">← Каталог</a>
+    <a th:if="${loggedIn}" th:href="@{/profile}">👤 Профиль</a>
+  </div>
+</div>
+
+<div class="form-page">
+  <div class="content-header">
+    <h1>Новый проект</h1>
+  </div>
+
+  <div class="flash error" th:if="${error}" th:text="${error}"></div>
+
+  <form method="post" th:action="@{/projects/new}" enctype="multipart/form-data">
+    <label>Название</label>
+    <input type="text" name="title" required minlength="3" placeholder="Например, SuperTool">
+
+    <label>README</label>
+    <textarea name="readme" required placeholder="Описание проекта..."></textarea>
+
+    <label>Файл проекта</label>
+    <input type="file" name="file" required>
+
+    <div class="check-row">
+      <input type="checkbox" name="pub" value="true" id="pub">
+      <label for="pub" style="margin:0;text-transform:none;letter-spacing:0;color:var(--text)">
+        Публичный проект (виден всем)
+      </label>
+    </div>
+
+    <div class="actions" style="margin-top:1.5rem">
+      <button type="submit" class="btn primary">Создать</button>
+      <a th:href="@{/projects}" class="btn ghost">Отмена</a>
+    </div>
+  </form>
+</div>
+
+</body>
+</html>

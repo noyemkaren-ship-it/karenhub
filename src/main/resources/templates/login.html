@@ -1,0 +1,25 @@
+<!-- login.html -->
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Вход — KarenHub</title>
+    <link rel="stylesheet" th:href="@{/css/main.css}">
+</head>
+<body>
+<div class="auth-wrap">
+    <div class="auth-card">
+        <h1>Karen<span style="color:var(--accent)">Hub</span></h1>
+        <div class="flash error" th:if="${error}" th:text="${error}"></div>
+        <form method="post" th:action="@{/login}">
+            <input type="email" name="email" placeholder="Email" required>
+            <input type="password" name="password" placeholder="Пароль" required>
+            <button type="submit">Войти</button>
+        </form>
+        <div class="alt">
+            <a th:href="@{/register}">Нет аккаунта? Регистрация</a>
+        </div>
+    </div>
+</div>
+</body>
+</html>
